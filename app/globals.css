@@ -1286,6 +1286,17 @@ a.marquee__item:hover {
   transition: opacity 160ms var(--ease-out), transform 160ms var(--ease-out);
 }
 
+@media (min-width: 640px) {
+  .quick-launch-panel {
+    transform: translateY(-6px) scale(0.97);
+    transform-origin: top right;
+  }
+
+  .quick-launch-panel--open {
+    transform: none;
+  }
+}
+
 .quick-launch-item {
   display: flex;
   flex-direction: column;

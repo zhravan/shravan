@@ -17,7 +17,6 @@ export default function Home() {
       <AnalyticsTracker contentType="page" contentTitle="Home" contentSlug="home" />
 
       <header className="flex w-fit max-w-full flex-col items-start gap-3">
-        <h1 className="sr-only">Hi, I&apos;m Shravan</h1>
         <Image
           src={HOME_PROFILE_SRC}
           alt="Shravan Kumar B"
@@ -26,12 +25,20 @@ export default function Home() {
           className="h-9 w-9 shrink-0 rounded-full object-cover"
           priority
         />
-        <p className="m-0 flex max-w-full flex-wrap items-center gap-x-1.5">
-          <span className="font-medium" style={{ color: 'var(--color-foreground)' }}>
+        <div className="flex max-w-full flex-col items-start gap-0.5">
+          <h1
+            className="m-0 text-[18px] font-medium leading-6 tracking-tight"
+            style={{ color: 'var(--color-foreground)' }}
+          >
             Shravan Kumar B
-          </span>
-          <span>Systems Engineer</span>
-        </p>
+          </h1>
+          <p
+            className="m-0 text-[13px] leading-5"
+            style={{ color: 'var(--color-muted-foreground)' }}
+          >
+            Systems Engineer
+          </p>
+        </div>
       </header>
 
       <p className="mt-6">
