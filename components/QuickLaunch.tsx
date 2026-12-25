@@ -57,46 +57,53 @@ export function QuickLaunch() {
 
   return (
     <>
-      <div className="quick-launch-fade" aria-hidden="true" />
-      <div ref={containerRef} className="pointer-events-none fixed bottom-6 left-1/2 z-40 flex -translate-x-1/2 flex-col items-center gap-2">
-        <nav
-          id="quick-launch"
-          aria-label="Quick access"
-          className={`quick-launch-panel ${open ? 'quick-launch-panel--open' : ''}`}
-          aria-hidden={!open}
+      <div className="quick-launch-fade sm:hidden" aria-hidden="true" />
+      <div className="pointer-events-none fixed inset-x-0 bottom-6 z-40 sm:bottom-auto sm:top-24">
+        <div
+          ref={containerRef}
+          className="mx-auto flex max-w-[640px] justify-center px-6 sm:justify-end"
         >
-          <ul className="m-0 grid list-none grid-cols-3 gap-1 p-0">
-            {PAGES.map(({ label, href, icon: Icon }) => {
-              const active = isActive(pathname, href);
-              return (
-                <li key={href}>
-                  <Link
-                    href={href}
-                    tabIndex={open ? 0 : -1}
-                    aria-current={active ? 'page' : undefined}
-                    className={`quick-launch-item ${active ? 'quick-launch-item--active' : ''}`}
-                  >
-                    <span className="list-icon-squircle" style={{ '--list-icon-size': '32px', '--list-icon-radius': '9px' } as CSSProperties}>
-                      <Icon size={15} strokeWidth={1.75} />
-                    </span>
-                    <span>{label}</span>
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
-        </nav>
+          <div className="flex flex-col items-center gap-2 sm:flex-col-reverse sm:items-end">
+            <nav
+              id="quick-launch"
+              aria-label="Quick access"
+              className={`quick-launch-panel ${open ? 'quick-launch-panel--open' : ''}`}
+              aria-hidden={!open}
+            >
+              <ul className="m-0 grid list-none grid-cols-3 gap-1 p-0">
+                {PAGES.map(({ label, href, icon: Icon }) => {
+                  const active = isActive(pathname, href);
+                  return (
+                    <li key={href}>
+                      <Link
+                        href={href}
+                        tabIndex={open ? 0 : -1}
+                        aria-current={active ? 'page' : undefined}
+                        className={`quick-launch-item ${active ? 'quick-launch-item--active' : ''}`}
+                      >
+                        <span className="list-icon-squircle" style={{ '--list-icon-size': '32px', '--list-icon-radius': '9px' } as CSSProperties}>
+                          <Icon size={15} strokeWidth={1.75} />
+                        </span>
+                        <span>{label}</span>
+                      </Link>
+                    </li>
+                  );
+                })}
+              </ul>
+            </nav>
 
-        <button
-          type="button"
-          onClick={() => setOpen((prev) => !prev)}
-          aria-expanded={open}
-          aria-controls="quick-launch"
-          aria-label={open ? 'Close quick access' : 'Open quick access'}
-          className="quick-launch-trigger"
-        >
-          <LayoutGrid size={14} strokeWidth={1.75} />
-        </button>
+            <button
+              type="button"
+              onClick={() => setOpen((prev) => !prev)}
+              aria-expanded={open}
+              aria-controls="quick-launch"
+              aria-label={open ? 'Close quick access' : 'Open quick access'}
+              className="quick-launch-trigger"
+            >
+              <LayoutGrid size={14} strokeWidth={1.75} />
+            </button>
+          </div>
+        </div>
       </div>
     </>
   );
